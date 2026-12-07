@@ -58,10 +58,16 @@ a{color:inherit;text-decoration:none}
 .version-badge{width:fit-content;margin:-12px auto 22px;padding:5px 11px;border:1px solid #8b65ff88;border-radius:999px;background:#171329;color:#c9a8ff;font-size:10px;font-weight:800;letter-spacing:1.2px}
 body.light-mode .version-badge{background:#fff;color:#6941a5;border-color:#b9a0e8}
 
-/* PC GAMES: CYAN / BLUE */
-.pc-games .category-button{border-color:#00e5ff;color:#43edff}
-.pc-games .category-button:hover,.pc-games.open .category-button,.pc-games .category-button:focus-visible{background:#09232c;border-color:#00e5ff;box-shadow:0 0 7px #00e5ff,0 0 16px #00e5ff,0 0 30px #00e5ff77,inset 0 0 10px #00e5ff33;text-shadow:0 0 10px #00e5ff}
-.pc-games.open{box-shadow:0 0 8px #00e5ff,0 0 20px #00e5ff77}
+/* FREE TV CHANNELS: GOLD / AMBER (distinct from all other folders) */
+.free-tv .category-button{border-color:#ffc400;color:#ffe066}
+.free-tv .category-button:hover,.free-tv.open .category-button,.free-tv .category-button:focus-visible{background:#302507;border-color:#ffc400;box-shadow:0 0 7px #ffc400,0 0 16px #ffc400,0 0 30px #ffc40077,inset 0 0 10px #ffc40033;text-shadow:0 0 10px #ffc400}
+.free-tv.open{box-shadow:0 0 8px #ffc400,0 0 20px #ffc40077}
+.free-tv .link-item:hover{color:#ffe066;background:#3a2e0b;box-shadow:0 0 12px #ffc40066}
+
+/* PC GAMES: ELECTRIC BLUE (distinct folder color) */
+.pc-games .category-button{border-color:#397bff;color:#78a8ff}
+.pc-games .category-button:hover,.pc-games.open .category-button,.pc-games .category-button:focus-visible{background:#101d3b;border-color:#397bff;box-shadow:0 0 7px #397bff,0 0 16px #397bff,0 0 30px #397bff77,inset 0 0 10px #397bff33;text-shadow:0 0 10px #397bff}
+.pc-games.open{box-shadow:0 0 8px #397bff,0 0 20px #397bff77}
 .category.open .arrow{transform:rotate(180deg)}
 .category-content{display:none;padding:17px;background:#10101a;border:1px solid #29293b;border-top:none}
 .category.open .category-content{display:block}
@@ -70,7 +76,7 @@ body.light-mode .version-badge{background:#fff;color:#6941a5;border-color:#b9a0e
 .link-item[hidden]{display:none!important}
 .movie .link-item:hover{color:#ff895c;background:#392016;box-shadow:0 0 10px #ff572255}
 .anime .link-item:hover{color:#e1a2ff;background:#2d1740;box-shadow:0 0 10px #c84cff55}
-.pc-games .link-item:hover{color:#43edff;background:#10303a;box-shadow:0 0 12px #00e5ff66}
+.pc-games .link-item:hover{color:#8fb7ff;background:#14264a;box-shadow:0 0 12px #397bff66}
 .category .link-item.selected-link,.category .link-item.selected-link:hover,.category .link-item.selected-link:focus{color:hsl(var(--link-hue),100%,90%)!important;background:hsl(var(--link-hue),65%,16%)!important;border:1px solid hsl(var(--link-hue),100%,65%)!important;box-shadow:0 0 8px hsl(var(--link-hue),100%,60%),0 0 18px hsl(var(--link-hue),100%,55%),0 0 35px hsl(var(--link-hue),100%,45%),inset 0 0 12px hsl(var(--link-hue),100%,35%)!important;text-shadow:0 0 10px hsl(var(--link-hue),100%,80%)!important;animation:uniqueGlow .8s ease-in-out}
 @keyframes uniqueGlow{0%{transform:scale(.97);filter:brightness(1.5)}50%{transform:scale(1.025);filter:brightness(1.7)}100%{transform:scale(1);filter:brightness(1)}}
 .link-item:active{transform:scale(.98)}
@@ -551,6 +557,19 @@ html.rk-intro-lock, html.rk-intro-lock body { overflow: hidden; }
         </div>
     </section>
 
+    <!-- FREE TV CHANNELS FOLDER -->
+    <section class="category free-tv" id="freeTvCategory">
+        <button type="button" class="category-button" aria-expanded="false" onclick="toggleCategory('freeTvCategory', this)">
+            <span>📺 FREE TV CHANNELS</span><span class="arrow">▼</span>
+        </button>
+        <div class="category-content">
+            <a class="link-item" href="https://bhoomtv.org/" target="_blank" rel="noopener noreferrer">https://bhoomtv.org/</a>
+            <a class="link-item" href="https://www.yupptv.com/fast-tv" target="_blank" rel="noopener noreferrer">https://www.yupptv.com/fast-tv</a>
+            <a class="link-item" href="https://bx-tv.com/" target="_blank" rel="noopener noreferrer">https://bx-tv.com/</a>
+            <a class="link-item" href="https://www.globalfreetv.com/" target="_blank" rel="noopener noreferrer">https://www.globalfreetv.com/</a>
+        </div>
+    </section>
+
     <!-- PC GAMES FOLDER -->
     <section class="category pc-games" id="pcGamesCategory">
         <button type="button" class="category-button" aria-expanded="false" onclick="toggleCategory('pcGamesCategory', this)">
@@ -592,6 +611,7 @@ html.rk-intro-lock, html.rk-intro-lock body { overflow: hidden; }
             <a class="link-item" href="https://www.kiwigames.io/" target="_blank" rel="noopener noreferrer">🎮 KiwiGames</a>
         </div>
     </section>
+
 
     <!-- BEHIND THE SCENES: Add your own message when ready. -->
     <section class="behind-scenes" id="behindTheScenes" aria-labelledby="behindScenesTitle">
@@ -1020,6 +1040,7 @@ music.addEventListener("ended", () => updateMusicButton(false));
         if (category.classList.contains("anime")) return "Anime";
         if (category.classList.contains("pc-games")) return "PC Games";
         if (category.classList.contains("online-games")) return "Online Games";
+        if (category.classList.contains("free-tv")) return "Free TV Channels";
         return "Website";
     }
     function linkLabel(link){

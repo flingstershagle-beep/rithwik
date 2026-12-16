@@ -222,6 +222,7 @@ body.light-mode .modal-close{background:#e6e6f0;color:#202235}
 
 
 /* RK MEDIA requested additions — isolated styles; existing design rules remain unchanged */
+#rkFavoritesSection[hidden]{display:none!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;margin-bottom:0!important;padding:0!important;border:0!important;overflow:hidden!important}
 .rk-extra-section{margin:22px 0;border:1px solid #454562;border-radius:15px;background:#11111c;overflow:hidden}
 .rk-extra-heading{padding:16px 18px;color:#e3c4ff;font-size:19px;font-weight:800;background:linear-gradient(120deg,#171044,#21145c);border-bottom:1px solid #454562}
 .rk-extra-body{padding:15px;background:#10101a}
@@ -484,8 +485,11 @@ html.rk-intro-lock, html.rk-intro-lock body { overflow: hidden; }
     </section>
 
 
-    <!-- MY FAVORITES -->
-    <section class="rk-extra-section" id="rkFavoritesSection" aria-labelledby="rkFavoritesTitle">
+    <!-- MY FAVORITES: hidden until the user opens it -->
+    <button type="button" id="rkFavoritesToggle" aria-expanded="false" aria-controls="rkFavoritesSection" style="display:block;width:100%;margin:0 0 18px 0;padding:14px 18px;border:1px solid #66558f;border-radius:12px;background:linear-gradient(120deg,#211744,#171729);color:#e3c4ff;font-size:15px;font-weight:800;text-align:left;cursor:pointer;">
+        ⭐ MY FAVORITES <span aria-hidden="true" style="float:right;">▼</span>
+    </button>
+    <section class="rk-extra-section" id="rkFavoritesSection" aria-labelledby="rkFavoritesTitle" hidden>
         <h2 class="rk-extra-heading" id="rkFavoritesTitle">⭐ MY FAVORITES</h2>
         <div class="rk-extra-body">
             <div class="rk-extra-list" id="rkFavoritesList" aria-live="polite">
@@ -533,7 +537,28 @@ html.rk-intro-lock, html.rk-intro-lock body { overflow: hidden; }
             <a class="link-item" href="https://cornclick.com/" target="_blank" rel="noopener noreferrer">https://cornclick.com/</a>
             <a class="link-item" href="https://azmovies.to/" target="_blank" rel="noopener noreferrer">https://azmovies.to/</a>
             <a class="link-item" href="https://tmovie.co/" target="_blank" rel="noopener noreferrer">https://tmovie.co/</a>
-        </div>
+                    <a class="link-item" href="https://www.5movierulz.organic/" target="_blank" rel="noopener noreferrer">https://www.5movierulz.organic/</a>
+            <a class="link-item" href="https://onlyflix.to/" target="_blank" rel="noopener noreferrer">https://onlyflix.to/</a>
+            <a class="link-item" href="https://www.1waves.gd/" target="_blank" rel="noopener noreferrer">https://www.1waves.gd/</a>
+            <a class="link-item" href="https://www.1flow.st/" target="_blank" rel="noopener noreferrer">https://www.1flow.st/</a>
+            <a class="link-item" href="https://www.1tube.org/" target="_blank" rel="noopener noreferrer">https://www.1tube.org/</a>
+            <a class="link-item" href="https://meowtv.ru/" target="_blank" rel="noopener noreferrer">https://meowtv.ru/</a>
+            <a class="link-item" href="https://cinelite.st/" target="_blank" rel="noopener noreferrer">https://cinelite.st/</a>
+            <a class="link-item" href="https://rivo.st/" target="_blank" rel="noopener noreferrer">https://rivo.st/</a>
+            <a class="link-item" href="https://www.rivestream.app/" target="_blank" rel="noopener noreferrer">https://www.rivestream.app/</a>
+            <a class="link-item" href="https://flickystream.mov/" target="_blank" rel="noopener noreferrer">https://flickystream.mov/</a>
+            <a class="link-item" href="https://pinoycinema.net/" target="_blank" rel="noopener noreferrer">https://pinoycinema.net/</a>
+            <a class="link-item" href="https://primeflix.to/" target="_blank" rel="noopener noreferrer">https://primeflix.to/</a>
+            <a class="link-item" href="https://nepu.xn--6frz82g/" target="_blank" rel="noopener noreferrer">https://nepu.xn--6frz82g/</a>
+            <a class="link-item" href="https://www.flixgaze.com/" target="_blank" rel="noopener noreferrer">https://www.flixgaze.com/</a>
+            <a class="link-item" href="https://hollymoviehd.cc/home/" target="_blank" rel="noopener noreferrer">https://hollymoviehd.cc/home/</a>
+            <a class="link-item" href="https://lemovie.site/" target="_blank" rel="noopener noreferrer">https://lemovie.site/</a>
+            <a class="link-item" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">https://bingr.st/home</a>
+            <a class="link-item" href="https://dulo.foo/" target="_blank" rel="noopener noreferrer">https://dulo.foo/</a>
+            <a class="link-item" href="https://streamingunity.day/" target="_blank" rel="noopener noreferrer">https://streamingunity.day/</a>
+            <a class="link-item" href="https://netplayz.top/" target="_blank" rel="noopener noreferrer">https://netplayz.top/</a>
+            <a class="link-item" href="https://atlantic.bz/" target="_blank" rel="noopener noreferrer">https://atlantic.bz/</a>
+</div>
     </section>
 
     <!-- ANIME FOLDER -->
@@ -999,6 +1024,17 @@ music.addEventListener("ended", () => updateMusicButton(false));
 (function initRKMediaAdditions(){
     const FAVORITES_KEY = "rkMediaFavorites";
     const favoritesList = document.getElementById("rkFavoritesList");
+    const favoritesSection = document.getElementById("rkFavoritesSection");
+    const favoritesToggle = document.getElementById("rkFavoritesToggle");
+    if (favoritesSection && favoritesToggle) {
+        favoritesToggle.addEventListener("click", function(){
+            const willOpen = favoritesSection.hidden;
+            favoritesSection.hidden = !willOpen;
+            favoritesToggle.setAttribute("aria-expanded", String(willOpen));
+            const arrow = favoritesToggle.querySelector("span");
+            if (arrow) arrow.textContent = willOpen ? "▲" : "▼";
+        });
+    }
     const feedbackType = document.querySelector('#feedbackModal select[name="message_type"]');
     const brokenLinkField = document.getElementById("rkBrokenLinkUrl");
     const shareButton = document.getElementById("rkShareWebsite");
@@ -1074,17 +1110,68 @@ music.addEventListener("ended", () => updateMusicButton(false));
             favoritesList.appendChild(note);
             return;
         }
-        favorites.forEach(item=>{
-            const row=document.createElement("div"); row.className="rk-extra-item";
-            const anchor=document.createElement("a"); anchor.href=item.href; anchor.target="_blank";
-            anchor.rel="noopener noreferrer"; anchor.textContent=(item.category ? item.category+" · " : "")+item.label;
-            const remove=document.createElement("button"); remove.type="button"; remove.className="rk-extra-remove";
-            remove.textContent="Remove"; remove.setAttribute("aria-label","Remove "+item.label+" from favorites");
-            remove.addEventListener("click",()=>{
-                favorites=favorites.filter(entry=>entry.href!==item.href); saveFavorites();
-                document.querySelectorAll(".link-item").forEach(updateFavoriteControl); renderFavorites();
+
+        // Show favorites as expandable folders, grouped by their original category.
+        const categoryOrder = ["Movie","Anime","PC Games","Online Games","Website"];
+        const groups = new Map();
+        favorites.forEach(item => {
+            const category = item.category || "Website";
+            if(!groups.has(category)) groups.set(category, []);
+            groups.get(category).push(item);
+        });
+        [...groups.keys()].sort((a,b) => {
+            const ai = categoryOrder.indexOf(a), bi = categoryOrder.indexOf(b);
+            return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+        }).forEach(category => {
+            const group = document.createElement("section");
+            group.className = "rk-favorite-folder";
+            group.style.cssText = "border:1px solid #454562;border-radius:10px;overflow:hidden;background:#171725;";
+
+            const toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = "rk-favorite-folder-toggle";
+            toggle.setAttribute("aria-expanded","false");
+            toggle.style.cssText = "display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 15px;border:0;background:linear-gradient(120deg,#211744,#171729);color:#e3c4ff;font-weight:800;font-size:14px;text-align:left;cursor:pointer;";
+            const label = document.createElement("span");
+            label.textContent = "📁 " + category + " (" + groups.get(category).length + ")";
+            const arrow = document.createElement("span");
+            arrow.textContent = "▼";
+            toggle.append(label,arrow);
+
+            const contents = document.createElement("div");
+            contents.hidden = true;
+            contents.style.cssText = "padding:10px;display:grid;gap:8px;background:#10101a;";
+            toggle.addEventListener("click",() => {
+                const expanded = toggle.getAttribute("aria-expanded") === "true";
+                toggle.setAttribute("aria-expanded",String(!expanded));
+                contents.hidden = expanded;
+                arrow.textContent = expanded ? "▼" : "▲";
             });
-            row.append(anchor,remove); favoritesList.appendChild(row);
+
+            groups.get(category).forEach(item => {
+                const row = document.createElement("div");
+                row.className = "rk-extra-item";
+                const anchor = document.createElement("a");
+                anchor.href = item.href;
+                anchor.target = "_blank";
+                anchor.rel = "noopener noreferrer";
+                anchor.textContent = item.label || item.href;
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "rk-extra-remove";
+                remove.textContent = "Remove";
+                remove.setAttribute("aria-label","Remove " + (item.label || "link") + " from favorites");
+                remove.addEventListener("click",() => {
+                    favorites = favorites.filter(entry => entry.href !== item.href);
+                    saveFavorites();
+                    document.querySelectorAll(".link-item").forEach(updateFavoriteControl);
+                    renderFavorites();
+                });
+                row.append(anchor,remove);
+                contents.appendChild(row);
+            });
+            group.append(toggle,contents);
+            favoritesList.appendChild(group);
         });
     }
     document.querySelectorAll(".category .link-item").forEach(addFavoriteControl);
